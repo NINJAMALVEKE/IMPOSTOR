@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impostor</title>
+
+    <style>
+        body {
+            background: #0d0d0d;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            margin: auto;
+            box-shadow: 0px 0px 20px #000;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background: #ff4444;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎭 IMPOSTOR</h1>
+    <p>Escribe una lista de personajes y el sistema elegirá un impostor y un personaje aleatorio.</p>
+
+    <div class="card">
+        <textarea id="lista" placeholder="Ejemplo:
+GEKKO
+RAZE
+REYNA
+SOVA
+JETT"></textarea>
+
+        <button onclick="generar()">Generar resultado</button>
+
+        <h2 id="titulo"></h2>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function generar() {
+            const texto = document.getElementById("lista").value.trim();
+
+            if (!texto) {
+                alert("Debes ingresar al menos un nombre.");
+                return;
+            }
+
+            let lista = texto.split("\n").map(t => t.trim()).filter(t => t !== "");
+
+            const personaje = lista[Math.floor(Math.random() * lista.length)];
+            const impostor = lista[Math.floor(Math.random() * lista.length)];
+
+            document.getElementById("titulo").innerText = "RESULTADO";
+            document.getElementById("resultado").innerHTML =
+                "<b>Personaje asignado:</b> " + personaje +
+                "<br><b>Impostor:</b> " + impostor;
+        }
+    </script>
+
+</body>
+</html>
